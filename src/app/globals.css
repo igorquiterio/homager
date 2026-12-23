@@ -2,71 +2,42 @@
 @import "tw-animate-css";
 /* As skills trazem exemplos de classes que não são do app. */
 @source not "../../.claude";
+/* Os componentes do shadcn/ui trazem ajustes para o escuro; a classe está sempre no <html>. */
+@custom-variant dark (&:is(.dark *));
 
+/* O app só tem o modo escuro, em azul petróleo. O laranja (low) é reservado para o que está acabando. */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --radius: 0.75rem;
-  --background: oklch(0.985 0.006 165);
-  --foreground: oklch(0.24 0.03 175);
-  --card: oklch(1 0 0);
+  --background: oklch(0.21 0.036 224);
+  --foreground: oklch(0.95 0.012 215);
+  --card: oklch(0.255 0.042 224);
   --card-foreground: var(--foreground);
-  --popover: oklch(1 0 0);
+  --popover: oklch(0.27 0.044 224);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.44 0.085 170);
-  --primary-foreground: oklch(0.99 0.005 165);
-  --secondary: oklch(0.94 0.018 165);
-  --secondary-foreground: oklch(0.32 0.05 172);
-  --muted: oklch(0.95 0.01 165);
-  --muted-foreground: oklch(0.48 0.025 172);
-  --accent: oklch(0.94 0.018 165);
-  --accent-foreground: oklch(0.32 0.05 172);
-  --destructive: oklch(0.55 0.2 27);
-  --border: oklch(0.9 0.014 165);
-  --input: oklch(0.86 0.018 165);
-  --ring: oklch(0.6 0.09 170);
-  --low: oklch(0.7 0.17 50);
-  --low-soft: oklch(0.95 0.04 65);
-  --low-text: oklch(0.48 0.13 45);
-  --low-fill: oklch(0.84 0.11 62);
-  --band: oklch(0.35 0.07 170);
-  --band-foreground: oklch(0.99 0.005 165);
-  --band-muted: oklch(0.87 0.045 165);
-  --band-shelf: oklch(0.46 0.075 170);
-  --pot-edge: oklch(0.5 0.085 170);
-  --pot-fill: oklch(0.83 0.085 165);
-  --shelf: oklch(0.86 0.025 165);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: oklch(0.19 0.018 175);
-    --foreground: oklch(0.95 0.01 165);
-    --card: oklch(0.235 0.022 175);
-    --popover: oklch(0.25 0.024 175);
-    --primary: oklch(0.78 0.11 168);
-    --primary-foreground: oklch(0.2 0.035 175);
-    --secondary: oklch(0.3 0.03 174);
-    --secondary-foreground: oklch(0.93 0.02 165);
-    --muted: oklch(0.28 0.024 175);
-    --muted-foreground: oklch(0.73 0.022 168);
-    --accent: oklch(0.32 0.034 174);
-    --accent-foreground: oklch(0.95 0.01 165);
-    --destructive: oklch(0.7 0.17 25);
-    --border: oklch(0.32 0.024 175);
-    --input: oklch(0.38 0.028 175);
-    --ring: oklch(0.65 0.09 170);
-    --low: oklch(0.76 0.15 58);
-    --low-soft: oklch(0.32 0.055 55);
-    --low-text: oklch(0.86 0.1 68);
-    --low-fill: oklch(0.5 0.115 50);
-    --band: oklch(0.27 0.045 172);
-    --band-foreground: oklch(0.97 0.01 165);
-    --band-muted: oklch(0.82 0.04 165);
-    --band-shelf: oklch(0.4 0.05 172);
-    --pot-edge: oklch(0.62 0.085 168);
-    --pot-fill: oklch(0.44 0.075 170);
-    --shelf: oklch(0.36 0.03 174);
-  }
+  --primary: oklch(0.68 0.098 217);
+  --primary-foreground: oklch(0.17 0.035 225);
+  --secondary: oklch(0.31 0.045 223);
+  --secondary-foreground: oklch(0.94 0.02 215);
+  --muted: oklch(0.28 0.035 224);
+  --muted-foreground: oklch(0.75 0.035 218);
+  --accent: oklch(0.33 0.05 223);
+  --accent-foreground: oklch(0.95 0.012 215);
+  --destructive: oklch(0.7 0.17 25);
+  --border: oklch(0.35 0.045 223);
+  --input: oklch(0.4 0.045 223);
+  --ring: oklch(0.65 0.09 217);
+  --low: oklch(0.76 0.15 58);
+  --low-soft: oklch(0.32 0.055 55);
+  --low-text: oklch(0.86 0.1 68);
+  --low-fill: oklch(0.5 0.115 50);
+  --band: oklch(0.35 0.068 222);
+  --band-foreground: oklch(0.98 0.008 215);
+  --band-muted: oklch(0.86 0.04 215);
+  --band-shelf: oklch(0.46 0.075 221);
+  --pot-edge: oklch(0.64 0.09 217);
+  --pot-fill: oklch(0.46 0.085 220);
+  --shelf: oklch(0.37 0.045 222);
 }
 
 @theme inline {

@@ -105,7 +105,7 @@ function Rename({ name }: { name: string }) {
         });
       }}>
         <Input autoFocus aria-label="Nome da casa" className="h-11 border-transparent bg-card text-foreground dark:bg-card" maxLength={60} required value={text} onChange={(e) => setText(e.target.value)} />
-        <Button className="h-11 bg-band-foreground text-band hover:bg-band-foreground/90" disabled={pending || !text.trim()}>{pending && <Spinner />} Salvar</Button>
+        <Button className="h-11" disabled={pending || !text.trim()}>{pending && <Spinner />} Salvar</Button>
       </form>
     </Band>
   );

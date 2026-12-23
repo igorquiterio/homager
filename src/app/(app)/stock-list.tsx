@@ -54,7 +54,7 @@ export function StockList({ householdName, products }: { householdName: string; 
     <>
       <PageHeader title={householdName}
         detail={low.length ? `${low.length} de ${products.length} produtos acabando` : `${products.length} ${products.length === 1 ? "produto" : "produtos"} em dia`}
-        action={<Button asChild className="h-11 bg-band-foreground text-band hover:bg-band-foreground/90"><Link href="/produtos/novo"><PlusIcon /> Produto</Link></Button>}>
+        action={<Button asChild className="h-11"><Link href="/produtos/novo"><PlusIcon /> Produto</Link></Button>}>
         <div className="relative text-foreground">
           <SearchIcon className="pointer-events-none absolute top-3 left-3 size-5 text-muted-foreground" />
           <Input type="search" aria-label="Buscar no estoque" placeholder="Buscar no estoque" className="h-11 border-transparent bg-card pl-10 dark:bg-card"

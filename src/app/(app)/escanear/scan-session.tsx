@@ -61,7 +61,7 @@ export function ScanSession({ products }: { products: Product[] }) {
         <div role="group" aria-label="O que fazer com os produtos" className="grid grid-cols-2 gap-1 rounded-xl bg-band-shelf p-1">
           {([["in", "Guardar"], ["out", "Dar baixa"]] as const).map(([value, label]) => (
             <Button key={value} variant="ghost"
-              className={cn("h-11 hover:bg-band/40 hover:text-band-foreground dark:hover:bg-band/40", direction === value && "bg-band-foreground text-band hover:bg-band-foreground hover:text-band dark:hover:bg-band-foreground")} aria-pressed={direction === value}
+              className={cn("h-11 hover:bg-band/40 hover:text-band-foreground dark:hover:bg-band/40", direction === value && "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground dark:hover:bg-primary")} aria-pressed={direction === value}
               onClick={() => setDirection(value)}>{label}</Button>
           ))}
         </div>
