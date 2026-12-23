@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+/* As skills trazem exemplos de classes que não são do app. */
+@source not "../../.claude";
 
 :root {
   color-scheme: light dark;
@@ -25,6 +27,14 @@
   --low: oklch(0.7 0.17 50);
   --low-soft: oklch(0.95 0.04 65);
   --low-text: oklch(0.48 0.13 45);
+  --low-fill: oklch(0.84 0.11 62);
+  --band: oklch(0.35 0.07 170);
+  --band-foreground: oklch(0.99 0.005 165);
+  --band-muted: oklch(0.87 0.045 165);
+  --band-shelf: oklch(0.46 0.075 170);
+  --pot-edge: oklch(0.5 0.085 170);
+  --pot-fill: oklch(0.83 0.085 165);
+  --shelf: oklch(0.86 0.025 165);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -48,6 +58,14 @@
     --low: oklch(0.76 0.15 58);
     --low-soft: oklch(0.32 0.055 55);
     --low-text: oklch(0.86 0.1 68);
+    --low-fill: oklch(0.5 0.115 50);
+    --band: oklch(0.27 0.045 172);
+    --band-foreground: oklch(0.97 0.01 165);
+    --band-muted: oklch(0.82 0.04 165);
+    --band-shelf: oklch(0.4 0.05 172);
+    --pot-edge: oklch(0.62 0.085 168);
+    --pot-fill: oklch(0.44 0.075 170);
+    --shelf: oklch(0.36 0.03 174);
   }
 }
 
@@ -73,6 +91,14 @@
   --color-low: var(--low);
   --color-low-soft: var(--low-soft);
   --color-low-text: var(--low-text);
+  --color-low-fill: var(--low-fill);
+  --color-band: var(--band);
+  --color-band-foreground: var(--band-foreground);
+  --color-band-muted: var(--band-muted);
+  --color-band-shelf: var(--band-shelf);
+  --color-pot-edge: var(--pot-edge);
+  --color-pot-fill: var(--pot-fill);
+  --color-shelf: var(--shelf);
   --font-sans: var(--font-figtree);
   --font-heading: var(--font-bricolage);
   --radius-sm: calc(var(--radius) - 4px);
@@ -86,7 +112,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply overflow-x-clip bg-background text-foreground;
   }
   h1,
   h2 {

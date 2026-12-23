@@ -9,6 +9,7 @@ import { Scanner } from "@/components/scanner";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import type { CatalogProduct, Product } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 type Scan = { code: string; count: number; lookup: "done" | "loading"; online: CatalogProduct | null };
 type Direction = "in" | "out";
@@ -56,22 +57,24 @@ export function ScanSession({ products }: { products: Product[] }) {
 
   return (
     <>
-      <PageHeader title="Escanear" />
-      <div role="group" aria-label="O que fazer com os produtos" className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-secondary p-1">
-        {([["in", "Guardar"], ["out", "Dar baixa"]] as const).map(([value, label]) => (
-          <Button key={value} variant={direction === value ? "default" : "ghost"} className="h-11" aria-pressed={direction === value}
-            onClick={() => setDirection(value)}>{label}</Button>
-        ))}
-      </div>
+      <PageHeader title="Escanear">
+        <div role="group" aria-label="O que fazer com os produtos" className="grid grid-cols-2 gap-1 rounded-xl bg-band-shelf p-1">
+          {([["in", "Guardar"], ["out", "Dar baixa"]] as const).map(([value, label]) => (
+            <Button key={value} variant="ghost"
+              className={cn("h-11 hover:bg-band/40 hover:text-band-foreground dark:hover:bg-band/40", direction === value && "bg-band-foreground text-band hover:bg-band-foreground hover:text-band dark:hover:bg-band-foreground")} aria-pressed={direction === value}
+              onClick={() => setDirection(value)}>{label}</Button>
+          ))}
+        </div>
+      </PageHeader>
 
       {/* A câmera desliga durante a confirmação para não ler nada por engano. */}
-      {review ? <div className="aspect-4/3 rounded-xl bg-black" /> : <Scanner onCode={add} />}
-      <div className="mt-3"><CodeEntry onCode={add} action="Incluir" /></div>
+      {review ? <div className="-mx-4 aspect-4/3 bg-black sm:mx-0" /> : <Scanner onCode={add} className="-mx-4 rounded-none sm:mx-0" />}
+      <div className="mt-4"><CodeEntry onCode={add} action="Incluir" /></div>
 
       {scans.length ? (
-        <ul aria-live="polite" className="mt-5 divide-y rounded-xl border bg-card">
+        <ul aria-live="polite" className="mt-3">
           {scans.map(({ code, count, lookup, online }) => (
-            <li key={code} className="flex items-center gap-3 pl-4">
+            <li key={code} className="flex items-center gap-3 border-b-2 border-shelf">
               <div className="min-w-0 flex-1 py-3">
                 <p className="truncate font-medium">{known(code)?.name ?? online?.name ?? (lookup === "loading" ? "Buscando online" : "Produto não encontrado")}</p>
                 <p className="text-sm text-muted-foreground tabular-nums">{code}</p>
@@ -91,7 +94,7 @@ export function ScanSession({ products }: { products: Product[] }) {
       {scans.length > 0 && (
         <>
           <div className="h-20" />
-          <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 border-t bg-card/95 p-3">
+          <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 border-t bg-card p-3">
             <Button className="mx-auto flex h-12 w-full max-w-2xl text-base" disabled={loading} onClick={openReview}>
               Conferir {total} {total === 1 ? "item" : "itens"}
             </Button>

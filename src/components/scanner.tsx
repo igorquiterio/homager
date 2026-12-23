@@ -5,6 +5,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { normalizeBarcode } from "@/lib/barcode";
+import { cn } from "@/lib/utils";
 
 const PAUSE_SAME_CODE = 2000;
 
@@ -22,7 +23,7 @@ function cameraError(error: unknown) {
 }
 
 /** Lê códigos sem parar. O mesmo código só conta de novo depois de sair da frente da câmera por um instante. */
-export function Scanner({ onCode }: { onCode: (code: string) => void }) {
+export function Scanner({ onCode, className }: { onCode: (code: string) => void; className?: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const track = useRef<MediaStreamTrack | null>(null);
   const [status, setStatus] = useState<"opening" | "reading" | "error">("opening");
@@ -139,7 +140,7 @@ export function Scanner({ onCode }: { onCode: (code: string) => void }) {
   }, []);
 
   return (
-    <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-black text-white">
+    <div className={cn("relative aspect-4/3 overflow-hidden rounded-xl bg-black text-white", className)}>
       <video ref={video} muted playsInline className="size-full object-cover" aria-label="Imagem da câmera" />
       {status === "opening" && (
         <div className="absolute inset-0 grid place-content-center justify-items-center gap-2 text-sm">
@@ -154,7 +155,12 @@ export function Scanner({ onCode }: { onCode: (code: string) => void }) {
       )}
       {status === "reading" && (
         <>
-          <div className="pointer-events-none absolute inset-x-[12%] inset-y-[24%] rounded-lg border-2 border-white/80" />
+          <div className="pointer-events-none absolute inset-x-[12%] inset-y-[24%]">
+            {["top-0 left-0 rounded-tl-xl border-t-4 border-l-4", "top-0 right-0 rounded-tr-xl border-t-4 border-r-4",
+              "bottom-0 left-0 rounded-bl-xl border-b-4 border-l-4", "right-0 bottom-0 rounded-br-xl border-r-4 border-b-4"].map((corner) => (
+              <span key={corner} className={cn("absolute size-9 border-white", corner)} />
+            ))}
+          </div>
           {internal && (
             <p role="status" className="absolute inset-x-3 top-3 rounded-lg bg-black/80 p-3 text-sm">
               Este é um código interno da fábrica. Procure o código com 13 números embaixo das barras, às vezes na caixa.

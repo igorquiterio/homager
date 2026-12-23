@@ -8,6 +8,8 @@ import { toast } from "sonner";
 import { deleteProduct, saveProduct } from "@/app/actions";
 import { CodeEntry } from "@/components/code-entry";
 import { ConfirmButton } from "@/components/confirm-button";
+import { PageHeader } from "@/components/page-header";
+import { Pot } from "@/components/pot";
 import { QuantityInput } from "@/components/quantity-input";
 import { Scanner } from "@/components/scanner";
 import { Button } from "@/components/ui/button";
@@ -93,12 +95,18 @@ export function ProductForm({ product }: { product: Product | null }) {
 
   return (
     <form onSubmit={(e) => { e.preventDefault(); if (!problem) submit(); }}>
-      <header className="flex items-center gap-2 pt-4 pb-5">
-        <Button asChild variant="ghost" size="icon" className="-ml-2 size-11"><Link href="/" aria-label="Voltar ao estoque"><ArrowLeftIcon className="size-5" /></Link></Button>
-        <h1 className="min-w-0 flex-1 truncate text-2xl font-bold">{product?.name ?? "Novo produto"}</h1>
-      </header>
+      <PageHeader title={product?.name ?? "Novo produto"}
+        detail={quantity === null ? undefined : formatQuantity(quantity, unit)}
+        before={
+          <Button asChild variant="ghost" size="icon" className="-mr-1 -ml-2 size-11 hover:bg-band-shelf hover:text-band-foreground dark:hover:bg-band-shelf">
+            <Link href="/" aria-label="Voltar ao estoque"><ArrowLeftIcon className="size-5" /></Link>
+          </Button>
+        }
+        action={<Pot className="text-foreground" product={{
+          category, quantity: quantity ?? 0, min_quantity: restock ? min : null, ideal_quantity: restock ? ideal : null, units_per_package: packageSize,
+        }} />} />
 
-      <FieldGroup>
+      <FieldGroup className="mt-6">
         <Field>
           <FieldLabel htmlFor="nome">Nome</FieldLabel>
           <Input id="nome" className="h-11" maxLength={120} required autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} />
@@ -161,7 +169,7 @@ export function ProductForm({ product }: { product: Product | null }) {
           </div>
           {restock && (
             <>
-              <div className="flex flex-wrap gap-x-8 gap-y-4">
+              <div className="flex flex-wrap justify-between gap-x-3 gap-y-4">
                 <div className="grid gap-2">
                   <FieldLabel htmlFor="minima">Mínima</FieldLabel>
                   <QuantityInput id="minima" label="quantidade mínima" value={min} onChange={setMin} />

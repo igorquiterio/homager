@@ -22,12 +22,12 @@ export function Nav({ listCount }: { listCount: number }) {
           return (
             <li key={href}>
               <Link href={href} aria-current={active ? "page" : undefined}
-                className={cn("flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium outline-none focus-visible:bg-accent",
+                className={cn("flex h-16 flex-col items-center justify-center gap-0.5 text-xs font-medium outline-none focus-visible:bg-accent",
                   active ? "text-primary" : "text-muted-foreground")}>
-                <span className="relative">
+                <span className={cn("relative rounded-full px-4 py-1 transition-colors", active && "bg-secondary")}>
                   <Icon className="size-6" strokeWidth={active ? 2.3 : 1.8} />
                   {href === "/lista" && listCount > 0 && (
-                    <span className="absolute -top-1.5 left-4 min-w-5 rounded-full bg-low px-1 text-center text-[11px] leading-5 font-semibold text-black tabular-nums">
+                    <span className="absolute -top-1 left-8 min-w-5 rounded-full bg-low px-1 text-center text-[11px] leading-5 font-semibold text-black tabular-nums">
                       {listCount}<span className="sr-only"> itens</span>
                     </span>
                   )}
