@@ -3,6 +3,7 @@
 import { HouseIcon, PackageIcon, ScanBarcodeIcon, ShoppingBasketIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import { cn } from "@/lib/utils";
 
 const TABS = [
@@ -12,8 +13,16 @@ const TABS = [
   { href: "/casa", label: "Casa", icon: HouseIcon },
 ];
 
-export function Nav({ listCount }: { listCount: number }) {
-  const path = usePathname();
+/** Em rotas com parâmetro o caminho só existe na hora da visita; até lá a barra aparece sem aba marcada. */
+export function Nav({ listCount = 0 }: { listCount?: number }) {
+  return <Suspense fallback={<Tabs path="" listCount={listCount} />}><CurrentTabs listCount={listCount} /></Suspense>;
+}
+
+function CurrentTabs({ listCount }: { listCount: number }) {
+  return <Tabs path={usePathname()} listCount={listCount} />;
+}
+
+function Tabs({ path, listCount }: { path: string; listCount: number }) {
   return (
     <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-20 border-t bg-card pb-[env(safe-area-inset-bottom)]">
       <ul className="mx-auto grid max-w-2xl grid-cols-4">

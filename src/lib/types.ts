@@ -27,6 +27,12 @@ export type ShoppingItem = {
   quantity: number;
 };
 
+export type Member = {
+  user_id: string;
+  role: "admin" | "member";
+  profiles: { name: string; email: string | null; avatar_url: string | null };
+};
+
 export type CatalogProduct = {
   code: string;
   name: string;

@@ -3,7 +3,7 @@
 import { ArrowLeftIcon, CameraIcon, GlobeIcon, Trash2Icon, XIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { deleteProduct, saveProduct } from "@/app/actions";
 import { CodeEntry } from "@/components/code-entry";
@@ -27,6 +27,8 @@ const UNIT_LABEL: Record<Unit, string> = {
 
 export function ProductForm({ product }: { product: Product | null }) {
   const router = useRouter();
+  // Mais de um formulário pode estar na página: o Next mantém escondidas as últimas telas visitadas.
+  const uid = useId();
   const [name, setName] = useState(product?.name ?? "");
   const [brand, setBrand] = useState(product?.brand ?? "");
   const [category, setCategory] = useState(product?.category ?? "Mercearia");
@@ -108,8 +110,8 @@ export function ProductForm({ product }: { product: Product | null }) {
 
       <FieldGroup className="mt-6">
         <Field>
-          <FieldLabel htmlFor="nome">Nome</FieldLabel>
-          <Input id="nome" className="h-11" maxLength={120} required autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} />
+          <FieldLabel htmlFor={`${uid}-nome`}>Nome</FieldLabel>
+          <Input id={`${uid}-nome`} className="h-11" maxLength={120} required autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} />
           <Button type="button" variant="outline" className="h-11 w-full" disabled={name.trim().length < 3 || searching} onClick={searchOnline}>
             {searching ? <Spinner /> : <GlobeIcon />} Buscar marca e código online
           </Button>
@@ -128,55 +130,55 @@ export function ProductForm({ product }: { product: Product | null }) {
         </Field>
 
         <Field>
-          <FieldLabel htmlFor="marca">Marca (opcional)</FieldLabel>
-          <Input id="marca" className="h-11" maxLength={80} autoComplete="off" value={brand} onChange={(e) => setBrand(e.target.value)} />
+          <FieldLabel htmlFor={`${uid}-marca`}>Marca (opcional)</FieldLabel>
+          <Input id={`${uid}-marca`} className="h-11" maxLength={80} autoComplete="off" value={brand} onChange={(e) => setBrand(e.target.value)} />
         </Field>
 
         <Field>
-          <FieldLabel htmlFor="categoria">Categoria</FieldLabel>
-          <NativeSelect id="categoria" className="h-11" value={category} onChange={(e) => setCategory(e.target.value)}>
+          <FieldLabel htmlFor={`${uid}-categoria`}>Categoria</FieldLabel>
+          <NativeSelect id={`${uid}-categoria`} className="h-11" value={category} onChange={(e) => setCategory(e.target.value)}>
             {CATEGORIES.map((c) => <NativeSelectOption key={c}>{c}</NativeSelectOption>)}
           </NativeSelect>
         </Field>
 
         <Field>
-          <FieldLabel htmlFor="unidade">Contar por</FieldLabel>
-          <NativeSelect id="unidade" className="h-11" value={unit} onChange={(e) => setUnit(e.target.value as Unit)}>
+          <FieldLabel htmlFor={`${uid}-unidade`}>Contar por</FieldLabel>
+          <NativeSelect id={`${uid}-unidade`} className="h-11" value={unit} onChange={(e) => setUnit(e.target.value as Unit)}>
             {UNITS.map((u) => <NativeSelectOption key={u} value={u}>{UNIT_LABEL[u]}</NativeSelectOption>)}
           </NativeSelect>
         </Field>
 
         {unit !== "pacote" && (
           <Field>
-            <FieldLabel htmlFor="por-pacote">Quanto vem no pacote, em {unit} (opcional)</FieldLabel>
-            <Input id="por-pacote" className="h-11" inputMode="decimal" value={perPackage} onChange={(e) => setPerPackage(e.target.value)} />
+            <FieldLabel htmlFor={`${uid}-por-pacote`}>Quanto vem no pacote, em {unit} (opcional)</FieldLabel>
+            <Input id={`${uid}-por-pacote`} className="h-11" inputMode="decimal" value={perPackage} onChange={(e) => setPerPackage(e.target.value)} />
             <FieldDescription>Um pacote de papel higiênico com 16 rolos: conte por unidade e escreva 16.</FieldDescription>
           </Field>
         )}
 
         <Field>
-          <FieldLabel htmlFor="quantidade">Quanto tem agora</FieldLabel>
-          <QuantityInput id="quantidade" label="quantidade atual" value={quantity} onChange={setQuantity} />
+          <FieldLabel htmlFor={`${uid}-quantidade`}>Quanto tem agora</FieldLabel>
+          <QuantityInput id={`${uid}-quantidade`} label="quantidade atual" value={quantity} onChange={setQuantity} />
         </Field>
 
         <div className="grid gap-5 rounded-xl border bg-card p-4">
           <div className="flex items-start justify-between gap-4">
-            <label htmlFor="repor" className="grid gap-0.5">
+            <label htmlFor={`${uid}-repor`} className="grid gap-0.5">
               <span className="font-medium">Repor automaticamente</span>
               <span className="text-sm text-muted-foreground">Entra na lista de compras ao chegar à quantidade mínima.</span>
             </label>
-            <Switch id="repor" className="mt-1" checked={restock} onCheckedChange={setRestock} />
+            <Switch id={`${uid}-repor`} className="mt-1" checked={restock} onCheckedChange={setRestock} />
           </div>
           {restock && (
             <>
               <div className="flex flex-wrap justify-between gap-x-3 gap-y-4">
                 <div className="grid gap-2">
-                  <FieldLabel htmlFor="minima">Mínima</FieldLabel>
-                  <QuantityInput id="minima" label="quantidade mínima" value={min} onChange={setMin} />
+                  <FieldLabel htmlFor={`${uid}-minima`}>Mínima</FieldLabel>
+                  <QuantityInput id={`${uid}-minima`} label="quantidade mínima" value={min} onChange={setMin} />
                 </div>
                 <div className="grid gap-2">
-                  <FieldLabel htmlFor="ideal">Ideal</FieldLabel>
-                  <QuantityInput id="ideal" label="quantidade ideal" value={ideal} onChange={setIdeal} />
+                  <FieldLabel htmlFor={`${uid}-ideal`}>Ideal</FieldLabel>
+                  <QuantityInput id={`${uid}-ideal`} label="quantidade ideal" value={ideal} onChange={setIdeal} />
                 </div>
               </div>
               {preview !== null && (

@@ -1,14 +1,12 @@
+import { FreshVisit } from "@/components/fresh-visit";
 import { InstallCard } from "@/components/install";
-import { requireMembership } from "@/lib/household";
-import { getProducts } from "@/lib/queries";
 import { StockList } from "./stock-list";
 
-export default async function StockPage() {
-  const [{ householdName }, products] = await Promise.all([requireMembership(), getProducts()]);
+export default function StockPage() {
   return (
-    <>
-      <StockList householdName={householdName} products={products} />
+    <FreshVisit>
+      <StockList />
       <div className="mt-8"><InstallCard dismissible /></div>
-    </>
+    </FreshVisit>
   );
 }

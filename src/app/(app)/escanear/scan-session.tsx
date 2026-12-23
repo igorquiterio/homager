@@ -3,18 +3,20 @@
 import { XIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { CodeEntry } from "@/components/code-entry";
+import { useHousehold } from "@/components/household-data";
 import { PageHeader } from "@/components/page-header";
 import { ReviewDialog, type ReviewRow } from "@/components/review-dialog";
 import { Scanner } from "@/components/scanner";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import type { CatalogProduct, Product } from "@/lib/types";
+import type { CatalogProduct } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 type Scan = { code: string; count: number; lookup: "done" | "loading"; online: CatalogProduct | null };
 type Direction = "in" | "out";
 
-export function ScanSession({ products }: { products: Product[] }) {
+export function ScanSession() {
+  const { products } = useHousehold();
   const [direction, setDirection] = useState<Direction>("in");
   const [scans, setScans] = useState<Scan[]>([]);
   const [review, setReview] = useState<ReviewRow[] | null>(null);

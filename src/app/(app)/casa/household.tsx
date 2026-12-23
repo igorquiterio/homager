@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { createInvite, leaveHousehold, removeMember, renameHousehold, signOut, transferAdmin } from "@/app/actions";
 import { ConfirmButton } from "@/components/confirm-button";
+import { useHousehold } from "@/components/household-data";
 import { Band, PageHeader } from "@/components/page-header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -13,21 +14,10 @@ import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { dropDevice } from "@/lib/device";
 
-export type Member = {
-  user_id: string;
-  role: "admin" | "member";
-  profiles: { name: string; email: string | null; avatar_url: string | null };
-};
-
 const LIMIT = 3;
 
-export function Household({ householdName, isAdmin, userId, members, children }: {
-  householdName: string;
-  isAdmin: boolean;
-  userId: string;
-  members: Member[];
-  children: React.ReactNode;
-}) {
+export function Household({ children }: { children: React.ReactNode }) {
+  const { householdName, isAdmin, userId, members } = useHousehold();
   const alone = members.length === 1;
   return (
     <>

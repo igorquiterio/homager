@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { getProducts } from "@/lib/queries";
+import { FreshVisit } from "@/components/fresh-visit";
 import { ScanSession } from "./scan-session";
 
 export const metadata: Metadata = { title: "Escanear" };
 
-export default async function ScanPage() {
-  return <ScanSession products={await getProducts()} />;
+export default function ScanPage() {
+  return <FreshVisit><ScanSession /></FreshVisit>;
 }

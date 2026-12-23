@@ -4,6 +4,7 @@ import { PlusIcon, ShoppingBasketIcon, XIcon } from "lucide-react";
 import { useState, useSyncExternalStore, useTransition } from "react";
 import { toast } from "sonner";
 import { addToList, removeFromList } from "@/app/actions";
+import { useHousehold } from "@/components/household-data";
 import { PageHeader } from "@/components/page-header";
 import { QuantityInput } from "@/components/quantity-input";
 import { ReviewDialog, type ReviewRow } from "@/components/review-dialog";
@@ -12,7 +13,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { buildShoppingList, formatNumber, formatPurchase, formatQuantity, type ShoppingEntry } from "@/lib/stock";
-import { CATEGORIES, type Product, type ShoppingItem } from "@/lib/types";
+import { CATEGORIES, type Product } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 // O que já foi para o carrinho fica no aparelho: o celular pode fechar o app no meio do mercado.
@@ -39,7 +40,8 @@ const toRow = (entry: ShoppingEntry): ReviewRow => ({
   listItemId: entry.product ? undefined : entry.itemId!,
 });
 
-export function ShoppingList({ products, items }: { products: Product[]; items: ShoppingItem[] }) {
+export function ShoppingList() {
+  const { products, items } = useHousehold();
   const entries = buildShoppingList(products, items);
   const saved = useSyncExternalStore(cart.subscribe, cart.read, () => "[]");
   const picked = new Set<string>(JSON.parse(saved));
