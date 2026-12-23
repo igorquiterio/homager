@@ -1,4 +1,4 @@
-/** Faixa azul petróleo no topo de cada tela. Os filhos ficam dentro dela, abaixo do título. */
+/** Faixa cinza no topo de cada tela. Os filhos ficam dentro dela, abaixo do título. */
 export function PageHeader({ title, detail, before, action, children }: {
   title: string;
   detail?: React.ReactNode;
