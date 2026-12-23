@@ -7,10 +7,27 @@ import { useInstallMode } from "@/components/install";
 import { Switch } from "@/components/ui/switch";
 import { dropDevice } from "@/lib/device";
 
-const VAPID = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+const VAPID = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY?.trim();
 
-const keyBytes = (base64url: string) =>
-  Uint8Array.from(atob(base64url.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+/** Uma chave pública VAPID tem 65 bytes e começa com 4. Qualquer outra coisa foi colada errada. */
+function keyBytes(base64url: string) {
+  try {
+    const bytes = Uint8Array.from(atob(base64url.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+    if (bytes.length === 65 && bytes[0] === 4) return bytes;
+  } catch {
+    // Cai no erro abaixo.
+  }
+  throw new Error("CHAVE_INVALIDA");
+}
+
+function explain(error: unknown) {
+  const { name, message } = error instanceof Error ? error : { name: "", message: String(error) };
+  if (message === "CHAVE_INVALIDA") return "A chave NEXT_PUBLIC_VAPID_PUBLIC_KEY está errada na Vercel. Confira se não trocou com a privada.";
+  if (name === "NotAllowedError") return "O navegador bloqueou os avisos. Libere as notificações deste site nas configurações.";
+  // Brave e navegadores com o serviço de push do Google desligado respondem assim.
+  if (name === "AbortError") return "Este navegador não conseguiu se conectar ao serviço de notificações. Confira se ele está ativado nas configurações, ou use outro navegador.";
+  return `Não foi possível ligar os avisos (${name || "erro"}: ${message.slice(0, 120)}).`;
+}
 
 async function register() {
   await navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" });
@@ -42,13 +59,19 @@ export function Notifications() {
       if (on) {
         // O pedido de permissão precisa vir direto do toque, principalmente no iPhone.
         const permission = await Notification.requestPermission();
-        if (permission !== "granted") return setState(permission === "denied" ? "blocked" : "off");
+        if (permission !== "granted") {
+          setState(permission === "denied" ? "blocked" : "off");
+          return void toast.error("O navegador não liberou as notificações. Procure o ícone de sino ou cadeado ao lado do endereço e permita.");
+        }
+        const key = keyBytes(VAPID!);
         const registration = await register();
-        const subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID!) });
+        // Uma inscrição feita com outra chave impede a nova; começa do zero.
+        await (await registration.pushManager.getSubscription())?.unsubscribe();
+        const subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
         const result = await save(subscription);
         if (!result.ok) {
           await subscription.unsubscribe();
-          return void toast.error(result.error);
+          return void toast.error(result.error, { duration: 10000 });
         }
         setState("on");
       } else {
@@ -57,7 +80,7 @@ export function Notifications() {
       }
     } catch (error) {
       console.error(error);
-      toast.error("Não foi possível mudar as notificações. Tente de novo.");
+      toast.error(explain(error), { duration: 10000 });
     } finally {
       setBusy(false);
     }

@@ -4,8 +4,8 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { errorMessage } from "@/lib/errors";
-import { requireMembership } from "@/lib/household";
-import { notifyOthers, sendPush } from "@/lib/push";
+import { getUserId, requireMembership } from "@/lib/household";
+import { notifyOthers, sendTest } from "@/lib/push";
 import { isPushEndpoint } from "@/lib/push-endpoint";
 import { safePath } from "@/lib/redirect";
 import { formatQuantity } from "@/lib/stock";
@@ -173,16 +173,18 @@ export async function signInWithGoogle(origin: string, next: string): Promise<Re
 // Notificações -------------------------------------------------------------------
 
 export async function savePushSubscription(endpoint: string, p256dh: string, auth: string): Promise<Result> {
+  await getUserId();
   if (!isPushEndpoint(endpoint)) return { ok: false, error: "Este navegador usa um serviço de notificações sem suporte." };
-  const supabase = await createClient();
-  const { error } = await supabase.rpc("save_push_subscription", { p_endpoint: endpoint, p_p256dh: p256dh, p_auth: auth });
-  if (error) return { ok: false, error: errorMessage(error) };
-  after(() => sendPush(supabase, [{ endpoint, p256dh, auth }], {
+  // O teste vem antes de gravar: ligado precisa significar que os avisos chegam.
+  const test = await sendTest({ endpoint, p256dh, auth }, {
     title: "Notificações ativadas",
     body: "Você será avisado aqui quando algo estiver acabando.",
     url: "/casa",
-  }));
-  return { ok: true };
+  });
+  if (!test.ok) return test;
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("save_push_subscription", { p_endpoint: endpoint, p_p256dh: p256dh, p_auth: auth });
+  return error ? { ok: false, error: errorMessage(error) } : { ok: true };
 }
 
 export async function dropPushSubscription(endpoint: string): Promise<Result> {
