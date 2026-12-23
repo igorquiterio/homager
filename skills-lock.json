@@ -7,6 +7,22 @@
       "source": "anthropics/skills",
       "sourceType": "github"
     },
+    "next-cache-components-adoption": {
+      "commit": "fa6755b95f5787c110fc57ae2482f629ec2d7333",
+      "computedHash": "faf158a901777faa978d0999ee785a6579ee22eea2f43447962d0b53ff183b14",
+      "installMode": "copy",
+      "skillPath": "skills/next-cache-components-adoption/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "next-partial-prefetching-optimizer": {
+      "commit": "fa6755b95f5787c110fc57ae2482f629ec2d7333",
+      "computedHash": "c4d4d98b669a36694762293387d9a14a4242daa025453a21d766311e5eda759e",
+      "installMode": "copy",
+      "skillPath": "skills/next-partial-prefetching-optimizer/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
     "ui-ux-pro-max": {
       "commit": "96cb393334889490f551333ebbc0257852df712e",
       "computedHash": "1fe420a2f39603711026ddd37c2adb38675be03c77f8ec8afc249ad492413d04",
