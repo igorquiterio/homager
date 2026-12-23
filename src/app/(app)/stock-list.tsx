@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useOptimistic, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { applyBatch } from "@/app/actions";
+import { useHousehold } from "@/components/household-data";
 import { PageHeader } from "@/components/page-header";
 import { Pot } from "@/components/pot";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,8 @@ import { cn } from "@/lib/utils";
 const LOW = "Acabando";
 const fold = (text: string) => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
-export function StockList({ householdName, products }: { householdName: string; products: Product[] }) {
+export function StockList() {
+  const { householdName, products } = useHousehold();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<string | null>(null);
 

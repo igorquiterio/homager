@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Link from "next/link";
 import { EntryShell } from "@/components/entry-shell";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,7 @@ import { AcceptInvite } from "./accept-invite";
 export const metadata: Metadata = { title: "Convite", referrer: "no-referrer" };
 
 export default async function InvitePage({ params }: PageProps<"/convite/[token]">) {
+  await connection();
   const { token } = await params;
   const supabase = await createClient();
   const [membership, { data: name, error }] = await Promise.all([

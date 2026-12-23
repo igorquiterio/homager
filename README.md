@@ -50,4 +50,5 @@ A câmera e as notificações só funcionam em `localhost` ou HTTPS.
 - `supabase/migrations`: tabelas, permissões e funções. As regras da casa e do estoque são garantidas aqui.
 - `src/lib/stock.ts`: cálculo da lista automática.
 - `src/app/actions.ts`: tudo o que altera dados.
+- `src/app/(app)/layout.tsx`: lê os dados da casa uma vez; as telas usam essa cópia com `useHousehold`. Não use `"use cache"` nesses dados: são privados de cada casa.
 - `src/components/review-dialog.tsx`: a janela de confirmação, usada pela lista e pelo leitor.
