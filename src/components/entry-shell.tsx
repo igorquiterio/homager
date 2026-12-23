@@ -15,7 +15,7 @@ export function EntryShell({ title, text, children }: { title: string; text: str
     <main className="flex min-h-dvh flex-col">
       <div className="bg-band pt-[calc(2rem+env(safe-area-inset-top))] text-band-foreground">
         <div className="mx-auto grid max-w-sm gap-10 px-6">
-          <p className="flex items-center gap-2.5 font-heading text-xl font-bold tracking-tight"><Logo className="size-9 [&>path:first-child]:fill-band-foreground [&>path:last-child]:stroke-band" /> homager</p>
+          <p className="flex items-center gap-2.5 font-heading text-xl font-bold tracking-tight"><Logo className="size-9" /> homager</p>
           <div className="flex items-end justify-between border-b-4 border-band-shelf px-1">
             {SHELF.map((product) => <Pot key={product.category} product={product} className="h-18 w-13 text-foreground max-[340px]:h-14 max-[340px]:w-10" />)}
           </div>

@@ -1,10 +1,9 @@
-/** Uma casa com o nível do estoque dentro. */
+/** Um pote de despensa vazio, o mesmo desenho do ícone do app. */
 export function Logo({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <path d="M16 3 4 12.6V26a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V12.6Z" className="fill-primary" />
-      <path d="M8.5 19h15v4.5a1.5 1.5 0 0 1-1.5 1.5H10a1.5 1.5 0 0 1-1.5-1.5Z" className="fill-low" />
-      <path d="M8.5 15h15" className="stroke-primary-foreground" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="2 2.6" />
+      <rect x="7.5" y="2.5" width="17" height="4.4" rx="1.6" fill="currentColor" />
+      <path d="M10.5 9h11a4 4 0 0 1 4 4v12.5a3 3 0 0 1-3 3h-13a3 3 0 0 1-3-3V13a4 4 0 0 1 4-4Z" fill="none" stroke="currentColor" strokeWidth="2.4" />
     </svg>
   );
 }
