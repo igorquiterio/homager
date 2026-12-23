@@ -8,7 +8,7 @@ export default async function StockPage() {
   return (
     <>
       <StockList householdName={householdName} products={products} />
-      <div className="mt-6"><InstallCard dismissible /></div>
+      <div className="mt-8"><InstallCard dismissible /></div>
     </>
   );
 }

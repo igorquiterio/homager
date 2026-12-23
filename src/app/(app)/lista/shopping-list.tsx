@@ -1,6 +1,6 @@
 "use client";
 
-import { PlusIcon, XIcon } from "lucide-react";
+import { PlusIcon, ShoppingBasketIcon, XIcon } from "lucide-react";
 import { useState, useSyncExternalStore, useTransition } from "react";
 import { toast } from "sonner";
 import { addToList, removeFromList } from "@/app/actions";
@@ -57,19 +57,26 @@ export function ShoppingList({ products, items }: { products: Product[]; items: 
   return (
     <>
       <PageHeader title="Lista de compras"
-        detail={entries.length ? `${inCart.length} de ${entries.length} no carrinho` : undefined} />
-      <AddItem products={products} />
+        detail={entries.length ? `${inCart.length} de ${entries.length} no carrinho` : undefined}>
+        {entries.length > 0 && (
+          <div aria-hidden="true" className="-mt-1 h-2 overflow-hidden rounded-full bg-band-shelf">
+            <div className="h-full origin-left rounded-full bg-low transition-transform duration-300 ease-out" style={{ transform: `scaleX(${inCart.length / entries.length})` }} />
+          </div>
+        )}
+        <AddItem products={products} />
+      </PageHeader>
 
       {groups.length ? groups.map(({ name, group }) => (
-        <section key={name} className="mt-6">
-          <h2 className="mb-2 font-sans text-sm font-semibold tracking-normal text-muted-foreground">{name}</h2>
-          <ul className="divide-y rounded-xl border bg-card">
+        <section key={name} className="mt-5">
+          <h2 className="font-sans text-sm font-semibold tracking-normal text-primary">{name}</h2>
+          <ul>
             {group.map((entry) => <ListRow key={entry.key} entry={entry} picked={picked.has(entry.key)} onToggle={() => toggle(entry.key)} />)}
           </ul>
         </section>
       )) : (
-        <div className="mt-10 text-center">
-          <p className="font-medium">Nada para comprar</p>
+        <div className="mt-12 grid justify-items-center gap-2 text-center">
+          <ShoppingBasketIcon aria-hidden="true" className="mb-1 size-12 text-primary" strokeWidth={1.5} />
+          <p className="font-heading text-xl font-semibold">Nada para comprar</p>
           <p className="mx-auto max-w-sm text-muted-foreground">
             Os produtos com reposição automática aparecem aqui sozinhos quando chegam à quantidade mínima.
           </p>
@@ -79,7 +86,7 @@ export function ShoppingList({ products, items }: { products: Product[]; items: 
       {inCart.length > 0 && (
         <>
           <div className="h-20" />
-          <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 border-t bg-card/95 p-3">
+          <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 border-t bg-card p-3">
             <Button className="mx-auto flex h-12 w-full max-w-2xl text-base" onClick={() => setReview(inCart.map(toRow))}>
               Comprei {inCart.length} {inCart.length === 1 ? "item" : "itens"}
             </Button>
@@ -101,9 +108,9 @@ function ListRow({ entry, picked, onToggle }: { entry: ShoppingEntry; picked: bo
   const { product } = entry;
   const id = `item-${entry.key}`;
   return (
-    <li className="flex items-center gap-3 pr-2 pl-4">
-      <Checkbox id={id} className="size-6" checked={picked} onCheckedChange={onToggle} />
-      <label htmlFor={id} className={cn("min-w-0 flex-1 py-3", picked && "text-muted-foreground")}>
+    <li className="flex items-center gap-3 border-b-2 border-shelf">
+      <Checkbox id={id} className="size-7 rounded-md border-2 border-pot-edge bg-card" checked={picked} onCheckedChange={onToggle} />
+      <label htmlFor={id} className={cn("min-w-0 flex-1 py-3.5", picked && "text-muted-foreground")}>
         <span className={cn("block font-medium break-words", picked && "line-through")}>{entry.name}</span>
         <span className="text-sm text-muted-foreground tabular-nums">
           {product ? formatPurchase(entry.quantity, product.unit, product.units_per_package) : formatNumber(entry.quantity)}
@@ -129,7 +136,7 @@ function AddItem({ products }: { products: Product[] }) {
   const match = products.find((p) => p.name.toLowerCase() === name.trim().toLowerCase());
 
   return (
-    <form className="grid gap-3 rounded-xl border bg-card p-3" onSubmit={(e) => {
+    <form className="grid rounded-lg bg-card text-card-foreground" onSubmit={(e) => {
       e.preventDefault();
       if (!name.trim() || !quantity) return;
       startTransition(async () => {
@@ -140,11 +147,11 @@ function AddItem({ products }: { products: Product[] }) {
         setQuantity(1);
       });
     }}>
-      <Input list="produtos" aria-label="Adicionar item" placeholder="Adicionar item" className="h-11" maxLength={120} autoComplete="off"
+      <Input list="produtos" aria-label="Adicionar item" placeholder="Adicionar item" className="h-11 border-transparent dark:bg-transparent" maxLength={120} autoComplete="off"
         value={name} onChange={(e) => setName(e.target.value)} />
       <datalist id="produtos">{products.map((p) => <option key={p.id} value={p.name} />)}</datalist>
       {name.trim() && (
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-3 border-t p-3">
           <div className="flex items-center gap-2">
             <QuantityInput label="quantidade" value={quantity} onChange={setQuantity} />
             {match && <span className="text-sm text-muted-foreground">{match.unit}</span>}

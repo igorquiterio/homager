@@ -9,7 +9,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   const [products, items] = await Promise.all([getProducts(), getShoppingItems()]);
   return (
     <>
-      <main className="mx-auto max-w-2xl px-4 pt-[env(safe-area-inset-top)] pb-[calc(6rem+env(safe-area-inset-bottom))]">{children}</main>
+      <main className="mx-auto max-w-2xl px-4 pb-[calc(6rem+env(safe-area-inset-bottom))]">{children}</main>
       <Nav listCount={buildShoppingList(products, items).length} />
       <LiveRefresh householdId={householdId} />
     </>

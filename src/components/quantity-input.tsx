@@ -31,7 +31,7 @@ export function QuantityInput({ id, label, value, onChange, step = 1, min = 0 }:
         disabled={value !== null && value <= min} onClick={() => move(-step)}>
         <MinusIcon />
       </Button>
-      <Input id={id} inputMode="decimal" aria-label={id ? undefined : label} className="h-10 w-18 px-1 text-center tabular-nums"
+      <Input id={id} inputMode="decimal" aria-label={id ? undefined : label} className="h-10 w-15 px-1 text-center tabular-nums"
         aria-invalid={value === null || undefined} value={text} onFocus={(e) => e.target.select()}
         onChange={(e) => {
           setText(e.target.value);
