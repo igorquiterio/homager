@@ -1,0 +1,43 @@
+"use client";
+
+import { HouseIcon, PackageIcon, ScanBarcodeIcon, ShoppingBasketIcon } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
+
+const TABS = [
+  { href: "/", label: "Estoque", icon: PackageIcon },
+  { href: "/lista", label: "Lista", icon: ShoppingBasketIcon },
+  { href: "/escanear", label: "Escanear", icon: ScanBarcodeIcon },
+  { href: "/casa", label: "Casa", icon: HouseIcon },
+];
+
+export function Nav({ listCount }: { listCount: number }) {
+  const path = usePathname();
+  return (
+    <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-20 border-t bg-card pb-[env(safe-area-inset-bottom)]">
+      <ul className="mx-auto grid max-w-2xl grid-cols-4">
+        {TABS.map(({ href, label, icon: Icon }) => {
+          const active = href === "/" ? path === "/" || path.startsWith("/produtos") : path.startsWith(href);
+          return (
+            <li key={href}>
+              <Link href={href} aria-current={active ? "page" : undefined}
+                className={cn("flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium outline-none focus-visible:bg-accent",
+                  active ? "text-primary" : "text-muted-foreground")}>
+                <span className="relative">
+                  <Icon className="size-6" strokeWidth={active ? 2.3 : 1.8} />
+                  {href === "/lista" && listCount > 0 && (
+                    <span className="absolute -top-1.5 left-4 min-w-5 rounded-full bg-low px-1 text-center text-[11px] leading-5 font-semibold text-black tabular-nums">
+                      {listCount}<span className="sr-only"> itens</span>
+                    </span>
+                  )}
+                </span>
+                {label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
