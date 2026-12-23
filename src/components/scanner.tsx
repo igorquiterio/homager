@@ -8,6 +8,12 @@ import { normalizeBarcode } from "@/lib/barcode";
 
 const PAUSE_SAME_CODE = 2000;
 
+// Os códigos de venda (EAN e UPC) identificam o produto. Os outros são da fábrica ou do transporte:
+// aparecem na embalagem, mas não dizem o que é, então só servem para orientar quem está lendo.
+const RETAIL = ["ean_13", "ean_8", "upc_a"] as const;
+const INTERNAL = ["itf", "code_128", "code_39"] as const;
+const READS_BEFORE_HINT = 4;
+
 function cameraError(error: unknown) {
   const name = error instanceof DOMException ? error.name : "";
   if (name === "NotAllowedError") return "A câmera está bloqueada para este site. Libere nas configurações do navegador ou digite o código abaixo.";
@@ -23,6 +29,7 @@ export function Scanner({ onCode }: { onCode: (code: string) => void }) {
   const [message, setMessage] = useState("");
   const [torch, setTorch] = useState<boolean | null>(null);
   const [flash, setFlash] = useState(0);
+  const [internal, setInternal] = useState(false);
 
   const emit = useEffectEvent((code: string) => {
     navigator.vibrate?.(60);
@@ -66,7 +73,7 @@ export function Scanner({ onCode }: { onCode: (code: string) => void }) {
         prepareZXingModule({
           overrides: { locateFile: (path: string, prefix: string) => (path.endsWith(".wasm") ? "/zxing_reader.wasm" : prefix + path) },
         });
-        const detector = new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a"] });
+        const detector = new BarcodeDetector({ formats: [...RETAIL, ...INTERNAL] });
         element.srcObject = media;
         await element.play();
         track.current = media.getVideoTracks()[0];
@@ -75,12 +82,16 @@ export function Scanner({ onCode }: { onCode: (code: string) => void }) {
 
         const seen = new Map<string, number>();
         let failures = 0;
+        let internalReads = 0;
+        let quietReads = 0;
         const read = async () => {
           if (stopped) return;
           try {
             if (element.readyState >= 2 && !document.hidden) {
-              for (const { rawValue } of await detector.detect(element)) {
-                if (stopped) return;
+              const results = await detector.detect(element);
+              if (stopped) return;
+              const retail = results.filter((r) => (RETAIL as readonly string[]).includes(r.format));
+              for (const { rawValue } of retail) {
                 const code = normalizeBarcode(rawValue);
                 if (!code) continue;
                 const now = Date.now();
@@ -90,6 +101,12 @@ export function Scanner({ onCode }: { onCode: (code: string) => void }) {
                 }
                 seen.set(code, now);
               }
+              // Uma leitura solta pode ser ruído; várias seguidas são mesmo um código interno.
+              if (retail.length) internalReads = 0;
+              else if (results.length) internalReads++;
+              quietReads = results.length ? 0 : quietReads + 1;
+              if (quietReads > 15) internalReads = 0;
+              setInternal(internalReads >= READS_BEFORE_HINT);
               failures = 0;
               setStatus("reading");
             }
@@ -138,6 +155,11 @@ export function Scanner({ onCode }: { onCode: (code: string) => void }) {
       {status === "reading" && (
         <>
           <div className="pointer-events-none absolute inset-x-[12%] inset-y-[24%] rounded-lg border-2 border-white/80" />
+          {internal && (
+            <p role="status" className="absolute inset-x-3 top-3 rounded-lg bg-black/80 p-3 text-sm">
+              Este é um código interno da fábrica. Procure o código com 13 números embaixo das barras, às vezes na caixa.
+            </p>
+          )}
           {flash > 0 && <div key={flash} className="pointer-events-none absolute inset-0 animate-out bg-primary/60 fade-out fill-mode-forwards duration-300" />}
         </>
       )}
